@@ -386,35 +386,59 @@ button:hover {
     table-layout:fixed;
 }
 
-/* Fase */
-.tabela-consulta th:nth-child(1),
-.tabela-consulta td:nth-child(1){
-    width:20%;
-    white-space: normal;
-    word-break: break-word;
+#labelFase{
+    text-align:center;
 }
 
-/* OP */
+
+.tabela-consulta th:nth-child(1),
+.tabela-consulta td:nth-child(1){
+    width:7%;
+}
+
 .tabela-consulta th:nth-child(2),
 .tabela-consulta td:nth-child(2){
-    width: 10%;
+    width:11%;
 }
 
 .tabela-consulta th:nth-child(3),
 .tabela-consulta td:nth-child(3){
-    width:40%;
+    width:10%;
 }
 
 .tabela-consulta th:nth-child(4),
 .tabela-consulta td:nth-child(4){
-    width:15%;
+    width:9%;
+    text-align:left;
 }
 
 .tabela-consulta th:nth-child(5),
 .tabela-consulta td:nth-child(5){
-    width:15%;
+    width:20%;
+    text-align:left;
+    padding-left:10px;
 }
 
+
+.tabela-consulta th:nth-child(6),
+.tabela-consulta td:nth-child(6){
+    width:8%;
+}
+
+.tabela-consulta th:nth-child(7),
+.tabela-consulta td:nth-child(7){
+    width:8%;
+}
+
+.tabela-consulta td:nth-child(6){
+    width:8%;
+}
+
+.tabela-consulta td:nth-child(4){
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
 #campoTexto,
 #campoFase{
     width:100%;
@@ -442,10 +466,11 @@ button:hover {
 
 .tabela-consulta th,
 .tabela-consulta td{
-    padding:12px;
+    padding:8px 6px;
     border:1px solid #444;
     text-align:center;
     vertical-align:middle;
+    font-size:14px;
 }
 
 .tabela-consulta td:nth-child(3){
@@ -453,3 +478,22 @@ button:hover {
     overflow:hidden;
     text-overflow:ellipsis;
 }
+
+.tabela-container{
+    max-height:420px;
+    overflow:auto;
+    border:1px solid #555;
+}
+
+.status-dot{
+    display:inline-block;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+}
+
+.status-verde{ background:#22c55e; }
+.status-amarelo{ background:#eab308; }
+.status-vermelho{ background:#ef4444; }
+.status-azul{ background:#3b82f6; }
+.status-preto{ background:#111111; border:1px solid #666; }

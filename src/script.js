@@ -34,14 +34,6 @@ async function login() {
 
     alert("Usuário ou senha inválidos");
 
-    // if (caixaErro) {
-    //     caixaErro.innerText = erro.message.includes("404") || erro.message.includes("OP")
-    //         ? "Número de OP não encontrada"
-    //         : erro.message || "Erro ao consultar OP";
-
-    //     caixaErro.style.display = 'block';
-    // }
-
     limparConsulta();
 }
     }
@@ -122,26 +114,7 @@ if (caixaErro) {
         qtdEmProcesso = ta.QTDE_EM_PROCESSO;
     }
 
-        // if (resultadodiv) {
-        //     resultadodiv.innerHTML = `
-        //         <div class="card" style="margin-top:15px; border-left: 5px solid #0e121a;">
-        //             <div class="info"><b>OP:</b> ${dados.ordem_producao || op}</div>
-        //             <div class="info"><b>Referência:</b> ${produto}</div>
-        //             <div class="info"><b>Produto:</b> ${desc}</div>
-        //             <hr style="margin: 10px 0; border: 0; border-top: 1px dashed #ddd;">
-        //            <div class="info"><b>Tarefa Atual:</b> ${tarefa}</div>
-        //            <div class="info"><b>Tarefa Atual:</b> ${tarefa}</div>
-        //             <div class="info"><b>Setor Atual:</b> ${setor}</div>
-        //             <div class="info"><b>Fase Produção:</b> ${faseProducao}</div>
-        //             <div class="info"><b>Descrição da Fase:</b> ${descFaseProducao}</div>
-        //             <div class="info"><b>Recurso Produtivo:</b> ${recurso}</div>
-        //             <div class="info"><b>Descrição do Recurso:</b> ${descRecurso}</div>
 
-        //             <div class="info"><b>Qtd Prevista:</b> ${qtdPrevista}</div>
-        //             <div class="info"><b>Qtd Em Processo:</b> ${qtdEmProcesso}</div>
-        //         </div>`;
-        // }
-        
         const tarefaAtual = dados.tarefas_ativas[0];
         const proximaTarefa = dados.tarefas_ativas[1];
         
@@ -187,12 +160,7 @@ if (caixaErro) {
 
     alert("Número de OP não encontrada");
 
-    // const caixaErro = document.getElementById('erro');
 
-    // if (caixaErro) {
-    //     caixaErro.innerText = "Número de OP não encontrada";
-    //     caixaErro.style.display = 'block';
-    // }
 
     limparConsulta();
         
@@ -291,15 +259,8 @@ async function buscarConsulta(){
 
 
 
-    // if(tipo === "fase"){
-    //     valor = document.getElementById("consultaFase").value;
-    // }else{
-    //     valor = document.getElementById("valorConsulta").value.trim();
-    // }
 
 
-    console.log("Tipo:", tipo);
-    console.log("Valor:", valor);
 
 // aqui depois iremos chamar o backend
 }
@@ -308,31 +269,44 @@ function preencherTabela(dados) {
     const tbody = document.getElementById("resultadoConsulta");
     document.querySelector(".tabela-consulta").style.display = "";
     
+    // document.getElementById("labelFase").innerHTML = `Fase: ${document.getElementById("consultaFase").value}`;
     
     tbody.innerHTML = "";
 
     let totalEmProducao = 0;
 
-    // Mapeia e insere cada linha do banco na tabela
+
     dados.forEach(item => {
-        const linha = document.createElement("tr");
+        console.log(item);
+    const linha = document.createElement("tr");
+    
+    
 
-        linha.innerHTML = `
-        <td>${item.FASE}</td>         
-        <td>${item.ORDEM_PRODUCAO}</td>
-        <td>${item.REFERENCIA}</td>
-        <td>${item.ORIGINAL}</td>   
-        <td>${item.EM_PRODUCAO}</td>
-        `;
+    linha.innerHTML = `
+<td>
+    <span class="status-dot" style="background-color:${item.HEX};"></span>
+</td>
 
-        tbody.appendChild(linha);
+<td>${item.EMISSAO.substring(8,10)}/${item.EMISSAO.substring(5,7)}/${item.EMISSAO.substring(0,4)}</td>
 
-        totalEmProducao += item.EM_PRODUCAO
+    <td>${item.FASE.trim()}</td>
 
-        document.getElementById("totalEmProducao").value = totalEmProducao;
+    <td>${item.ORDEM_PRODUCAO}</td>
 
-    });
+    <td>${item.REFERENCIA}</td>
 
+    <td>${item.ORIGINAL}</td>
+
+    <td>${item.EM_PRODUCAO}</td>
+    `;
+
+    tbody.appendChild(linha);
+
+    totalEmProducao += item.EM_PRODUCAO
+
+    document.getElementById("totalEmProducao").value = totalEmProducao;
+
+});
 
 
 
@@ -593,7 +567,7 @@ function logout() {
 
 function limparConsultaProducao(){
 
-    
+
     document.getElementById("valorConsulta").value = "";
     document.getElementById("consultaFase").value = "";
     document.getElementById("totalEmProducao").value = "";
