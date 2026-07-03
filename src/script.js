@@ -34,14 +34,6 @@ async function login() {
 
     alert("Usuário ou senha inválidos");
 
-    // if (caixaErro) {
-    //     caixaErro.innerText = erro.message.includes("404") || erro.message.includes("OP")
-    //         ? "Número de OP não encontrada"
-    //         : erro.message || "Erro ao consultar OP";
-
-    //     caixaErro.style.display = 'block';
-    // }
-
     limparConsulta();
 }
     }
@@ -122,26 +114,7 @@ if (caixaErro) {
         qtdEmProcesso = ta.QTDE_EM_PROCESSO;
     }
 
-        // if (resultadodiv) {
-        //     resultadodiv.innerHTML = `
-        //         <div class="card" style="margin-top:15px; border-left: 5px solid #0e121a;">
-        //             <div class="info"><b>OP:</b> ${dados.ordem_producao || op}</div>
-        //             <div class="info"><b>Referência:</b> ${produto}</div>
-        //             <div class="info"><b>Produto:</b> ${desc}</div>
-        //             <hr style="margin: 10px 0; border: 0; border-top: 1px dashed #ddd;">
-        //            <div class="info"><b>Tarefa Atual:</b> ${tarefa}</div>
-        //            <div class="info"><b>Tarefa Atual:</b> ${tarefa}</div>
-        //             <div class="info"><b>Setor Atual:</b> ${setor}</div>
-        //             <div class="info"><b>Fase Produção:</b> ${faseProducao}</div>
-        //             <div class="info"><b>Descrição da Fase:</b> ${descFaseProducao}</div>
-        //             <div class="info"><b>Recurso Produtivo:</b> ${recurso}</div>
-        //             <div class="info"><b>Descrição do Recurso:</b> ${descRecurso}</div>
 
-        //             <div class="info"><b>Qtd Prevista:</b> ${qtdPrevista}</div>
-        //             <div class="info"><b>Qtd Em Processo:</b> ${qtdEmProcesso}</div>
-        //         </div>`;
-        // }
-        
         const tarefaAtual = dados.tarefas_ativas[0];
         const proximaTarefa = dados.tarefas_ativas[1];
         
@@ -187,12 +160,7 @@ if (caixaErro) {
 
     alert("Número de OP não encontrada");
 
-    // const caixaErro = document.getElementById('erro');
 
-    // if (caixaErro) {
-    //     caixaErro.innerText = "Número de OP não encontrada";
-    //     caixaErro.style.display = 'block';
-    // }
 
     limparConsulta();
         
@@ -291,39 +259,12 @@ async function buscarConsulta(){
 
 
 
-    // if(tipo === "fase"){
-    //     valor = document.getElementById("consultaFase").value;
-    // }else{
-    //     valor = document.getElementById("valorConsulta").value.trim();
-    // }
 
 
-    console.log("Tipo:", tipo);
-    console.log("Valor:", valor);
 
 // aqui depois iremos chamar o backend
 }
 
-//   function statusPorEmissao(dataEmissaoStr) {
-//     const hoje = new Date();
-//     const emissao = new Date(dataEmissaoStr);
-//     const diffDias = Math.floor((hoje - emissao) / (1000 * 60 * 60 * 24));
-
-//     if (diffDias <= 0) {
-//         return { classe: 'status-azul', titulo: `${diffDias} dia(s) desde a emissão` };
-//     }
-//     if (diffDias <= 7) {
-//         return { classe: 'status-verde', titulo: `${diffDias} dia(s) desde a emissão` };
-//     }
-//     if (diffDias <= 15) {
-//         return { classe: 'status-amarelo', titulo: `${diffDias} dia(s) desde a emissão` };
-//     }
-//     if (diffDias <= 30) {
-//         return { classe: 'status-vermelho', titulo: `${diffDias} dia(s) desde a emissão` };
-//     }
-//     return { classe: 'status-preto', titulo: `${diffDias} dia(s) desde a emissão` };
-// }
-console.log(dados);
 function preencherTabela(dados) {
     const tbody = document.getElementById("resultadoConsulta");
     document.querySelector(".tabela-consulta").style.display = "";
