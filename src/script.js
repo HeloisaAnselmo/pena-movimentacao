@@ -323,12 +323,12 @@ async function buscarConsulta(){
 //     }
 //     return { classe: 'status-preto', titulo: `${diffDias} dia(s) desde a emissão` };
 // }
-
+console.log(dados);
 function preencherTabela(dados) {
     const tbody = document.getElementById("resultadoConsulta");
     document.querySelector(".tabela-consulta").style.display = "";
     
-    document.getElementById("labelFase").innerHTML = `Fase: ${document.getElementById("consultaFase").value}`;
+    // document.getElementById("labelFase").innerHTML = `Fase: ${document.getElementById("consultaFase").value}`;
     
     tbody.innerHTML = "";
 
@@ -336,15 +336,30 @@ function preencherTabela(dados) {
 
 
     dados.forEach(item => {
+        console.log(item);
     const linha = document.createElement("tr");
+    
     
 
     linha.innerHTML = `
-    <td><span class="status-dot" style="background-color: ${item.HEX};"></span></td>
-    <td>${item.EMISSAO.substring(8, 10) + "/" + item.EMISSAO.substring(5, 7) + "/" + item.EMISSAO.substring(0, 4)}</td>
+<td>
+    <span class="status-dot" style="background-color:${item.HEX};"></span>
+</td>
+
+<td>
+    ${item.EMISSAO.substring(8,10)}/
+    ${item.EMISSAO.substring(5,7)}/
+    ${item.EMISSAO.substring(0,4)}
+    </td>
+
+    <td>${item.FASE.trim()}</td>
+
     <td>${item.ORDEM_PRODUCAO}</td>
+
     <td>${item.REFERENCIA}</td>
-    <td>${item.ORIGINAL}</td>   
+
+    <td>${item.ORIGINAL}</td>
+
     <td>${item.EM_PRODUCAO}</td>
     `;
 
@@ -615,7 +630,7 @@ function logout() {
 
 function limparConsultaProducao(){
 
-    document.getElementById("labelFase").innerHTML = ``;
+
     document.getElementById("valorConsulta").value = "";
     document.getElementById("consultaFase").value = "";
     document.getElementById("totalEmProducao").value = "";

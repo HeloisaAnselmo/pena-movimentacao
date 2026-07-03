@@ -393,38 +393,45 @@ button:hover {
 
 .tabela-consulta th:nth-child(1),
 .tabela-consulta td:nth-child(1){
-    width:10%;
+    width:7%;
 }
-
 
 .tabela-consulta th:nth-child(2),
 .tabela-consulta td:nth-child(2){
-    width:10%;
+    width:11%;
 }
-
 
 .tabela-consulta th:nth-child(3),
 .tabela-consulta td:nth-child(3){
     width:10%;
 }
 
-
 .tabela-consulta th:nth-child(4),
 .tabela-consulta td:nth-child(4){
-    width:32%;
+    width:9%;
     text-align:left;
-    padding-left:20px;
 }
-
 
 .tabela-consulta th:nth-child(5),
 .tabela-consulta td:nth-child(5){
-    width:10%;
+    width:20%;
+    text-align:left;
+    padding-left:10px;
 }
+
 
 .tabela-consulta th:nth-child(6),
 .tabela-consulta td:nth-child(6){
-    width:10%;
+    width:8%;
+}
+
+.tabela-consulta th:nth-child(7),
+.tabela-consulta td:nth-child(7){
+    width:8%;
+}
+
+.tabela-consulta td:nth-child(6){
+    width:8%;
 }
 
 .tabela-consulta td:nth-child(4){
@@ -459,10 +466,11 @@ button:hover {
 
 .tabela-consulta th,
 .tabela-consulta td{
-    padding:12px;
+    padding:8px 6px;
     border:1px solid #444;
     text-align:center;
     vertical-align:middle;
+    font-size:14px;
 }
 
 .tabela-consulta td:nth-child(3){
@@ -471,11 +479,12 @@ button:hover {
     text-overflow:ellipsis;
 }
 
-.tabela-container {
-    max-height: 500px;
-    overflow: auto;
-    border: 1px solid #555;
+.tabela-container{
+    max-height:420px;
+    overflow:auto;
+    border:1px solid #555;
 }
+
 .status-dot{
     display:inline-block;
     width:14px;
