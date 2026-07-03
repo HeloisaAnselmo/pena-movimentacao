@@ -346,11 +346,7 @@ function preencherTabela(dados) {
     <span class="status-dot" style="background-color:${item.HEX};"></span>
 </td>
 
-<td>
-    ${item.EMISSAO.substring(8,10)}/
-    ${item.EMISSAO.substring(5,7)}/
-    ${item.EMISSAO.substring(0,4)}
-    </td>
+<td>${item.EMISSAO.substring(8,10)}/${item.EMISSAO.substring(5,7)}/${item.EMISSAO.substring(0,4)}</td>
 
     <td>${item.FASE.trim()}</td>
 
