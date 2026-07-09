@@ -101,6 +101,8 @@ if (caixaErro) {
        if (dados.tarefas_ativas && Array.isArray(dados.tarefas_ativas) && dados.tarefas_ativas.length > 0 && dados.tarefas_ativas[0]) {
         const ta = dados.tarefas_ativas[0];
 
+
+
         tarefa = ta.TAREFA;
         setor = ta.DESC_SETOR_PRODUCAO;
 
@@ -322,6 +324,7 @@ async function movimentar() {
 
     const dadosOp = JSON.parse(sessionStorage.getItem('dados_op_atual'));
 
+    
     if (!dadosOp || !dadosOp.tarefas_ativas || dadosOp.tarefas_ativas.length === 0) {
         if (caixaErro) {
             caixaErro.innerText = 'Busque uma OP válida antes de movimentar.';
@@ -362,13 +365,19 @@ async function movimentar() {
         return;
     }
 
-    const linhasCabecalhos = dadosOp.cabecalho || [];
+    const linhasCabecalhos = dadosOp.saldo || [];
+
+    
     
     // Filtra as grades correspondentes do cabeçalho baseado na tarefa atual
     const linhasDaTarefaAtual = linhasCabecalhos.filter(linha => {
+        console.log(`Comparando TAREFA: "${linha.TAREFA}" com "${tarefaAtualDoBanco.TAREFA}"`);
         return String(linha.TAREFA).trim() === String(tarefaAtualDoBanco.TAREFA).trim();
     });
 
+
+
+    console.log('Linhas da tarefa atual:', linhasDaTarefaAtual);
     if (linhasDaTarefaAtual.length === 0) {
         if (caixaErro) {
             caixaErro.innerText = `Nenhuma grade encontrada no cabeçalho para a Tarefa ${tarefaAtualDoBanco.TAREFA}.`;
@@ -381,14 +390,14 @@ async function movimentar() {
 
     // O .map() executa e fecha corretamente gerando a lista de itens
     const itensGradesMapeados = linhasDaTarefaAtual.map(linha => {
-        const totalPecasCor = (parseInt(linha.O1) || 0) + (parseInt(linha.O2) || 0) + 
-            (parseInt(linha.O3) || 0) + (parseInt(linha.O4) || 0) + 
-            (parseInt(linha.O5) || 0) + (parseInt(linha.O6) || 0) + 
-            (parseInt(linha.O7) || 0) + (parseInt(linha.O8) || 0) + 
-            (parseInt(linha.O9) || 0) + (parseInt(linha.O10) || 0) + 
-            (parseInt(linha.O11) || 0) + (parseInt(linha.O12) || 0) + 
-            (parseInt(linha.O13) || 0) + (parseInt(linha.O14) || 0) + 
-            (parseInt(linha.O15) || 0) + (parseInt(linha.O16) || 0);
+        const totalPecasCor = (parseInt(linha.S1) || 0) + (parseInt(linha.S2) || 0) + 
+            (parseInt(linha.S3) || 0) + (parseInt(linha.S4) || 0) + 
+            (parseInt(linha.S5) || 0) + (parseInt(linha.S6) || 0) + 
+            (parseInt(linha.S7) || 0) + (parseInt(linha.S8) || 0) + 
+            (parseInt(linha.S9) || 0) + (parseInt(linha.S10) || 0) + 
+            (parseInt(linha.S11) || 0) + (parseInt(linha.S12) || 0) + 
+            (parseInt(linha.S13) || 0) + (parseInt(linha.S14) || 0) + 
+            (parseInt(linha.S15) || 0) + (parseInt(linha.S16) || 0);
             
         totalGeralMovimentado += totalPecasCor;
 
@@ -396,47 +405,49 @@ async function movimentar() {
         console.log(linha.COR_PRODUTO);
         console.log(totalPecasCor);
 
-         console.log({ cor: linha.COR_PRODUTO.trim(),
+        
+        console.log({ cor: linha.COR_PRODUTO.trim(),
             quantidade_cor: totalPecasCor,
-            T1: parseInt(linha.O1) || 0,
-            T2: parseInt(linha.O2) || 0,
-            T3: parseInt(linha.O3) || 0,
-            T4: parseInt(linha.O4) || 0,
-            T5: parseInt(linha.O5) || 0,
-            T6: parseInt(linha.O6) || 0,
-            T7: parseInt(linha.O7) || 0,
-            T8: parseInt(linha.O8) || 0,
-            T9: parseInt(linha.O9) || 0,
-            T10: parseInt(linha.O10) || 0,
-            T11: parseInt(linha.O11) || 0,
-            T12: parseInt(linha.O12) || 0,
-            T13: parseInt(linha.O13) || 0,
-            T14: parseInt(linha.O14) || 0,
-            T15: parseInt(linha.O15) || 0,
-            T16: parseInt(linha.O16) || 0})
-
-
-        return {
-            cor: linha.COR_PRODUTO.trim(),
-            quantidade_cor: totalPecasCor,
-            T1: parseInt(linha.O1) || 0,
-            T2: parseInt(linha.O2) || 0,
-            T3: parseInt(linha.O3) || 0,
-            T4: parseInt(linha.O4) || 0,
-            T5: parseInt(linha.O5) || 0,
-            T6: parseInt(linha.O6) || 0,
-            T7: parseInt(linha.O7) || 0,
-            T8: parseInt(linha.O8) || 0,
-            T9: parseInt(linha.O9) || 0,
-            T10: parseInt(linha.O10) || 0,
-            T11: parseInt(linha.O11) || 0,
-            T12: parseInt(linha.O12) || 0,
-            T13: parseInt(linha.O13) || 0,
-            T14: parseInt(linha.O14) || 0,
-            T15: parseInt(linha.O15) || 0,
-            T16: parseInt(linha.O16) || 0
+            T1: parseInt(linha.S1) || 0,
+            T2: parseInt(linha.S2) || 0,
+            T3: parseInt(linha.S3) || 0,
+            T4: parseInt(linha.S4) || 0,
+            T5: parseInt(linha.S5) || 0,
+            T6: parseInt(linha.S6) || 0,
+            T7: parseInt(linha.S7) || 0,
+            T8: parseInt(linha.S8) || 0,
+            T9: parseInt(linha.S9) || 0,
+            T10: parseInt(linha.S10) || 0,
+            T11: parseInt(linha.S11) || 0,
+            T12: parseInt(linha.S12) || 0,
+            T13: parseInt(linha.S13) || 0,
+            T14: parseInt(linha.S14) || 0,
+            T15: parseInt(linha.S15) || 0,
+            T16: parseInt(linha.S16) || 0})
+            
+            
+            return {
+                cor: linha.COR_PRODUTO.trim(),
+                quantidade_cor: totalPecasCor,
+                T1: parseInt(linha.S1) || 0,
+                T2: parseInt(linha.S2) || 0,
+                T3: parseInt(linha.S3) || 0,
+                T4: parseInt(linha.S4) || 0,
+            T5: parseInt(linha.S5) || 0,
+            T6: parseInt(linha.S6) || 0,
+            T7: parseInt(linha.S7) || 0,
+            T8: parseInt(linha.S8) || 0,
+            T9: parseInt(linha.S9) || 0,
+            T10: parseInt(linha.S10) || 0,
+            T11: parseInt(linha.S11) || 0,
+            T12: parseInt(linha.S12) || 0,
+            T13: parseInt(linha.S13) || 0,
+            T14: parseInt(linha.S14) || 0,
+            T15: parseInt(linha.S15) || 0,
+            T16: parseInt(linha.S16) || 0
         };
     });
+    console.log('itensGradesMapeados:', itensGradesMapeados);
 
     // O payload agora está isolado, estruturado e mapeando as propriedades em maiúsculo de linhasCabecalhos
     const payload = {
