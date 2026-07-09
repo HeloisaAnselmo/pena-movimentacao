@@ -54,6 +54,7 @@
                  <option value="op">OP</option> 
                 <option value="produto">Produto</option> 
                 <option value="fase">Fase</option> 
+                <option value="recurso">Recurso</option>
             </select>
         </select>
     </div>
@@ -64,7 +65,7 @@
     </div>
 
     <div class="campo" id="campoFase" style="display:none;">
-        <label>Fase</label>
+        <label>FASE</label>
             <select id="consultaFase">
                 <option value="">Escolher</option> 
                 <option value="PCP">PCP</option>
@@ -85,8 +86,16 @@
                 <option value="expedicao/acabamento">Expedição/Acabamento</option> 
                 <option value="Acabamento">Acabamento</option> 
             </select>
+        </div>    
+            <div class="campo" id="campoRecurso" style="display:none;">
+            <label>RECURSO</label>
+        <select id="consultaRecurso">
+            <option value="">Escolher</option>
+            <option value="COSTURA SHORT 1">COSTURA SHORT 1</option>
+            <option value="COSTURA SHORT 2">COSTURA SHORT 2</option>
         </select>
-    </div>
+        </div>
+
 
     <div class="campo">
         <label>TOTAL EM PRODUÇÃO</label>
@@ -114,6 +123,8 @@
                     <th>Fase</th>
                     <th>OP</th>
                     <th>Produto</th>
+                    <th>Coleção</th>
+                    <th>Recurso</th>
                     <th>Quant. original</th>
                     <th>Quant. em processo</th>
                 </tr>

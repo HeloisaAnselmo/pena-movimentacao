@@ -199,29 +199,32 @@ if (caixaErro) {
     }
 }
 
-function alterarTipoConsulta(){
+function alterarTipoConsulta() {
 
     const tipo = document.getElementById("tipoConsulta").value;
 
-    if(tipo === "fase"){
+    document.getElementById("campoTexto").style.display = "none";
+    document.getElementById("campoFase").style.display = "none";
+    document.getElementById("campoRecurso").style.display = "none";
 
-        document.getElementById("campoTexto").style.display = "none";
-        document.getElementById("campoFase").style.display = "block";
-
-    }else{
-
+    if (tipo === "op" || tipo === "produto") {
         document.getElementById("campoTexto").style.display = "block";
-        document.getElementById("campoFase").style.display = "none";
-
     }
 
+    if (tipo === "fase") {
+        document.getElementById("campoFase").style.display = "block";
+    }
+
+    if (tipo === "recurso") {
+        document.getElementById("campoRecurso").style.display = "block";
+    }
 }
 
 
 async function buscarConsulta(){
 
     const tipo = document.getElementById("tipoConsulta").value;
-
+    const recurso = document.getElementById("consultaRecurso").value;
     
 
     const token = localStorage.getItem('token');
