@@ -487,6 +487,7 @@ async function movimentar() {
         }
 
         alert('OP Movimentada com sucesso!');
+        limparConsulta();
     }
     catch (err) {
         console.error('Erro na movimentação', err);
