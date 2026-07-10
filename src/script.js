@@ -177,6 +177,9 @@ function alterarTipoConsulta(){
 
         document.getElementById("campoTexto").style.display = "none";
         document.getElementById("campoFase").style.display = "block";
+        filtrorecurso();
+
+
 
     }else{
 
@@ -185,6 +188,39 @@ function alterarTipoConsulta(){
 
     }
 
+}
+
+
+async function filtrorecurso() {
+    const token = localStorage.getItem('token');
+
+    try {
+        const response = await fetch(`${API_URL}/consultaparafiltro`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        const dados = await response.json();
+        fases_recursos = dados.fase_recurso || [];
+
+        console.log("Fases e Recursos recebidos:", fases_recursos);
+
+        fases_recursos.forEach(item => {
+            const select = document.getElementById("consultaFase");
+            const option = document.createElement("option");
+            option.value = item;
+            option.textContent = item;
+            select.appendChild(option);
+        })
+    
+    } 
+    
+    catch (erro) {
+        console.error("Erro na consulta de filtro:", erro);
+        alert("Erro ao consultar filtro: " + (erro.message || "Erro desconhecido"));
+    }
 }
 
 
@@ -291,7 +327,7 @@ function preencherTabela(dados) {
 
 <td>${item.EMISSAO.substring(8,10)}/${item.EMISSAO.substring(5,7)}/${item.EMISSAO.substring(0,4)}</td>
 
-    <td>${item.FASE.trim()}</td>
+    <td>${item.FASE_RECURSO}</td>
 
     <td>${item.ORDEM_PRODUCAO}</td>
 
