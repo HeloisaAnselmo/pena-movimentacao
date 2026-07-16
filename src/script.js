@@ -177,7 +177,7 @@ function alterarTipoConsulta(){
 
         document.getElementById("campoTexto").style.display = "none";
         document.getElementById("campoFase").style.display = "block";
-        filtrorecurso();
+        filtrosetor();
 
 
 
@@ -191,11 +191,11 @@ function alterarTipoConsulta(){
 }
 
 
-async function filtrorecurso() {
+async function filtrosetor() {
     const token = localStorage.getItem('token');
 
     try {
-        const response = await fetch(`${API_URL}/consultaparafiltro`, {
+        const response = await fetch(`${API_URL}/filtrosetor`, {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -203,11 +203,11 @@ async function filtrorecurso() {
         });
 
         const dados = await response.json();
-        fases_recursos = dados.fase_recurso || [];
+        setor = dados.setor_producao || [];
 
-        console.log("Fases e Recursos recebidos:", fases_recursos);
+        console.log("Fases e Recursos recebidos:", setor);
 
-        fases_recursos.forEach(item => {
+        setor.forEach(item => {
             const select = document.getElementById("consultaFase");
             const option = document.createElement("option");
             option.value = item;
