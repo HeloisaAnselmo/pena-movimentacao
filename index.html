@@ -55,6 +55,7 @@
                  <option value="op">OP</option> 
                 <option value="produto">Produto</option> 
                 <option value="fase">Setor</option> 
+                <option value="recurso">Recurso</option>
             </select>
         </select>
     </div>
@@ -67,9 +68,16 @@
     <div class="campo" id="campoFase" style="display:none;">
         <label>Setor</label>
             <select id="consultaFase">
+                <option value="" selected>Selecione um Setor</option>
                 
             </select>
         </select>
+    </div>
+    <div class="campo" id="campoRecurso" style="display:none;">
+        <label>RECURSO</label>
+            <select id="consultaRecurso">
+                <option value="" selected>Selecione um Recurso</option>
+            </select>
     </div>
 
     <div class="campo">
@@ -95,7 +103,7 @@
                 <tr>
                     <th>Status</th>
                     <th>Emissão</th>
-                    <th>Fase - Recurso</th>
+                    <th>Setor - Recurso</th>
                     <th>OP</th>
                     <th>Produto</th>
                     <th>Quant. original</th>
