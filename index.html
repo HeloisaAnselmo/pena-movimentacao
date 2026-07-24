@@ -54,7 +54,8 @@
         <select id="tipoConsulta" onchange="alterarTipoConsulta()">
                  <option value="op">OP</option> 
                 <option value="produto">Produto</option> 
-                <option value="fase">Fase</option> 
+                <option value="fase">Setor</option> 
+                <option value="recurso">Recurso</option>
             </select>
         </select>
     </div>
@@ -65,28 +66,18 @@
     </div>
 
     <div class="campo" id="campoFase" style="display:none;">
-        <label>Fase</label>
+        <label>Setor</label>
             <select id="consultaFase">
-                <option value="">Escolher</option> 
-                <option value="PCP">PCP</option>
-                <option value="Almoxarifado">Almoxarifado</option> 
-                <option value="Corte">Corte</option> 
-                <option value="Colecionamento">Colecionamento</option>
-                <option value="preparacao lasaer">Preparação lasaer</option>
-                <option value="sublimacao">Sublimação</option>
-                <option value="silk">Silk</option>
-                <option value="bordado">Bordado</option>
-                <option value="preparacao">Preparação</option>
-                <option value="preparacao abastecimento">Preparação abastecimento</option>
-                <option value="preparacao bolso verdugo">Preparação bolso verdugo</option>
-                <option value="Costura">Costura</option> 
-                <option value="Travete">Travete</option> 
-                <option value="caseado">Caseado</option> 
-                <option value="lavanderia">Lavanderia</option> 
-                <option value="expedicao/acabamento">Expedição/Acabamento</option> 
-                <option value="Acabamento">Acabamento</option> 
+                <option value="" selected>Selecione um Setor</option>
+                
             </select>
         </select>
+    </div>
+    <div class="campo" id="campoRecurso" style="display:none;">
+        <label>RECURSO</label>
+            <select id="consultaRecurso">
+                <option value="" selected>Selecione um Recurso</option>
+            </select>
     </div>
 
     <div class="campo">
@@ -112,7 +103,7 @@
                 <tr>
                     <th>Status</th>
                     <th>Emissão</th>
-                    <th>Fase</th>
+                    <th>Setor - Recurso</th>
                     <th>OP</th>
                     <th>Produto</th>
                     <th>Quant. original</th>

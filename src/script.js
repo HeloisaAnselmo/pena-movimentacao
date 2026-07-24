@@ -173,18 +173,123 @@ function alterarTipoConsulta(){
 
     const tipo = document.getElementById("tipoConsulta").value;
 
+    if (tipo === "op" || tipo === "produto") {
+
+        document.getElementById("campoTexto").style.display = "block";
+        document.getElementById("campoRecurso").style.display = "none";
+        document.getElementById("campoFase").style.display = "none";
+        if (tipo === "produto") {
+            document.getElementById("valorConsulta").placeholder  = "Digite a referência";
+        }
+        else {
+            document.getElementById("valorConsulta").placeholder  = "Digite a OP";
+        }
+    }
+
     if(tipo === "fase"){
+        document.getElementById("campoRecurso").style.display = "none";
+        document.getElementById("campoTexto").style.display = "none";
+        document.getElementById("campoFase").style.display = "block";
+        document.getElementById("consultaFase").innerHTML = `<option value="" selected>Selecione um Setor</option>`
+        filtrosetor();
+
+
+
+    }
+    if (tipo === "recurso"){
 
         document.getElementById("campoTexto").style.display = "none";
         document.getElementById("campoFase").style.display = "block";
+        document.getElementById("campoRecurso").style.display = "block";
+        document.getElementById("consultaFase").innerHTML = `<option value="" selected>Selecione um Setor</option>`
+        document.getElementById("consultaRecurso").innerHTML = `<option value="" selected>Selecione um Recurso</option>`
+        filtrosetor();
+    }
 
-    }else{
+}
 
-        document.getElementById("campoTexto").style.display = "block";
-        document.getElementById("campoFase").style.display = "none";
+
+async function filtrosetor() {
+    const token = localStorage.getItem('token');
+    
+    
+    try {
+        const response = await fetch(`${API_URL}/filtrosetor`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        const dados = await response.json();
+        setor = dados.setor_producao || [];
+
+        console.log("Fases e Recursos recebidos:", setor);
+        
+
+        setor.forEach(item => {
+            const select = document.getElementById("consultaFase");
+            const option = document.createElement("option");
+            option.value = item;
+            option.textContent = item;
+            select.appendChild(option);
+        })
+
+        setor = document.getElementById("consultaFase")
+        
+
+        setor.addEventListener('change', function() {
+            const setorSelecionado = this.value
+
+            if (setorSelecionado) {
+                filtrorecurso(setorSelecionado)
+            }
+        })
+
+        
+        
+    
+    } 
+    
+    catch (erro) {
+        console.error("Erro na consulta de filtro:", erro);
+        alert("Erro ao consultar filtro: " + (erro.message || "Erro desconhecido"));
+    }
+}
+
+async function filtrorecurso(setor) {
+    const token = localStorage.getItem('token');
+    document.getElementById("consultaRecurso").innerHTML = ''
+    
+    try{
+        const response = await fetch(`${API_URL}/filtrorecurso/${setor}`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        const dados = await response.json();
+        recurso = dados.setor_recurso || [];
+        document.getElementById("consultaRecurso").innerHTML = ''
+
+        recurso.forEach(item => {
+            separador = item.split('-')
+            recurso = separador[1]
+            complemento = separador[2]
+
+            const select = document.getElementById("consultaRecurso");
+            const option = document.createElement("option");
+            option.value = item;
+            option.textContent = recurso + (complemento ? complemento : '');
+            select.appendChild(option);
+        })
 
     }
 
+    catch {
+        
+    }
 }
 
 
@@ -215,7 +320,7 @@ async function buscarConsulta(){
 
             if (tipo === "fase") {
                 fase = document.getElementById("consultaFase").value.trim();
-                response = await fetch(`${API_URL}/consultaporfase/${fase}`, {
+                response = await fetch(`${API_URL}/consultaporsetor/${fase}`, {
                     method: 'GET',
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -226,6 +331,16 @@ async function buscarConsulta(){
             if (tipo ==="produto") {
                 produto = document.getElementById("valorConsulta").value.trim();
                 response = await fetch(`${API_URL}/consultaporproduto/${produto}`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+            }
+
+            if (tipo === 'recurso') {
+                recurso = document.getElementById("consultaRecurso").value.trim();
+                response = await fetch(`${API_URL}/consultaporrecurso/${recurso}`, {
                     method: 'GET',
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -291,7 +406,7 @@ function preencherTabela(dados) {
 
 <td>${item.EMISSAO.substring(8,10)}/${item.EMISSAO.substring(5,7)}/${item.EMISSAO.substring(0,4)}</td>
 
-    <td>${item.FASE.trim()}</td>
+    <td>${item.FASE_RECURSO}</td>
 
     <td>${item.ORDEM_PRODUCAO}</td>
 
@@ -582,7 +697,10 @@ function limparConsultaProducao(){
 
     document.getElementById("valorConsulta").value = "";
     document.getElementById("consultaFase").value = "";
+    document.getElementById("consultaRecurso").value = "";
     document.getElementById("totalEmProducao").value = "";
+    document.getElementById("consultaRecurso").innerHTML = `<option value="" selected>Selecione um Recurso</option>`
+
 
     
     document.getElementById("resultadoConsulta").innerHTML = "";
