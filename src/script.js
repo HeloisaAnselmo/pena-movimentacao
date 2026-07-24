@@ -191,7 +191,6 @@ function alterarTipoConsulta(){
         document.getElementById("campoTexto").style.display = "none";
         document.getElementById("campoFase").style.display = "block";
         document.getElementById("consultaFase").innerHTML = `<option value="" selected>Selecione um Setor</option>`
-
         filtrosetor();
 
 
@@ -699,6 +698,8 @@ function limparConsultaProducao(){
     document.getElementById("consultaFase").value = "";
     document.getElementById("consultaRecurso").value = "";
     document.getElementById("totalEmProducao").value = "";
+    document.getElementById("consultaRecurso").innerHTML = `<option value="" selected>Selecione um Recurso</option>`
+
 
     
     document.getElementById("resultadoConsulta").innerHTML = "";
